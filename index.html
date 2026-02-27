@@ -1,0 +1,159 @@
+<!DOCTYPE html>
+<html lang="uz" class="dark scroll-smooth">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <title>NEURALIS | Kelajak Bozori</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script>
+        tailwind.config = {
+            darkMode: 'class',
+            theme: {
+                extend: {
+                    colors: {
+                        primary: '#00f2ff',
+                        secondary: '#7000ff',
+                        accent: '#ff00c8',
+                        dark: '#030303',
+                    },
+                    animation: {
+                        'shimmer': 'shimmer 2s linear infinite',
+                        'float': 'float 6s ease-in-out infinite',
+                    }
+                }
+            }
+        }
+    </script>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body class="bg-dark text-white font-sans overflow-x-hidden selection:bg-primary selection:text-black">
+
+    <div id="loader" class="fixed inset-0 bg-black z-[1000] flex flex-col items-center justify-center transition-all duration-1000">
+        <div class="relative w-20 h-20 mb-6">
+            <div class="absolute inset-0 border-2 border-primary/20 rounded-full"></div>
+            <div class="absolute inset-0 border-t-2 border-primary rounded-full animate-spin"></div>
+        </div>
+        <div class="text-xl font-black tracking-[8px] uppercase bg-gradient-to-r from-primary to-secondary bg-clip-text text-transparent">NEURALIS</div>
+        <div class="mt-4 w-40 h-[1px] bg-white/10 rounded-full overflow-hidden">
+            <div id="loader-bar" class="w-0 h-full bg-primary transition-all duration-500"></div>
+        </div>
+    </div>
+
+    <div class="fixed inset-0 -z-10 pointer-events-none">
+        <canvas id="particle-canvas" class="opacity-30"></canvas>
+        <div class="absolute inset-0 bg-gradient-to-b from-transparent via-secondary/5 to-primary/5"></div>
+        <div id="mouse-glow" class="absolute w-[500px] h-[500px] -translate-x-1/2 -translate-y-1/2 rounded-full bg-primary/10 blur-[100px] transition-opacity duration-700 opacity-0"></div>
+    </div>
+
+    <nav id="navbar" class="fixed top-0 w-full z-50 px-6 py-4 transition-all duration-500">
+        <div class="max-w-7xl mx-auto flex justify-between items-center">
+            <div class="text-2xl font-black tracking-tighter cursor-pointer magnetic" data-dist="0.2">
+                NEURALIS<span class="text-primary">.</span>
+            </div>
+            
+            <div class="hidden md:flex items-center space-x-10 bg-white/5 backdrop-blur-xl px-10 py-3 rounded-full border border-white/10 shadow-2xl">
+                <a href="#hero" class="text-sm font-medium hover:text-primary transition-colors">Asosiy</a>
+                <a href="#market" class="text-sm font-medium hover:text-primary transition-colors">Bozor</a>
+                <a href="#stats" class="text-sm font-medium hover:text-primary transition-colors">Statistika</a>
+                <button id="theme-toggle" class="w-4 h-4 rounded-full bg-primary shadow-[0_0_15px_#00f2ff]"></button>
+            </div>
+
+            <div class="flex items-center gap-4">
+                <button id="cart-btn" class="relative p-3 bg-white/5 rounded-full border border-white/10 magnetic group hover:border-primary/50 transition-all">
+                    <span class="text-lg">🛒</span>
+                    <span id="cart-count" class="absolute -top-1 -right-1 bg-primary text-black text-[10px] font-black w-5 h-5 flex items-center justify-center rounded-full scale-0 transition-transform">0</span>
+                </button>
+            </div>
+        </div>
+        <div class="absolute bottom-0 left-0 h-[1px] bg-primary/30 w-0 transition-all" id="scroll-progress"></div>
+    </nav>
+
+    <main>
+        <section id="hero" class="min-h-screen flex items-center justify-center pt-20 px-6">
+            <div class="max-w-5xl mx-auto text-center">
+                <div class="reveal opacity-0 translate-y-10 inline-block px-4 py-1 rounded-full border border-primary/20 bg-primary/5 text-primary text-[10px] font-bold tracking-[3px] mb-8 uppercase">
+                    Sun'iy Intellekt Davri — 2026
+                </div>
+                <h1 class="text-5xl md:text-8xl font-black mb-8 tracking-tighter leading-[1.1]">
+                    <span class="reveal opacity-0 translate-y-10 block">Kelajakni Bugun</span>
+                    <span class="reveal opacity-0 translate-y-10 bg-gradient-to-r from-primary via-secondary to-accent bg-clip-text text-transparent bg-[length:200%_auto] animate-shimmer">Savdo Qiling.</span>
+                </h1>
+                <p class="reveal opacity-0 translate-y-10 text-white/40 max-w-2xl mx-auto text-lg mb-12 leading-relaxed">
+                    Neyron tarmoqlar orqali saralangan, kvant xavfsizligi bilan himoyalangan dunyodagi eng ilg'or texnologiyalar bozori.
+                </p>
+                <div class="reveal opacity-0 translate-y-10 flex flex-wrap justify-center gap-6">
+                    <button class="px-12 py-4 bg-primary text-black font-black rounded-full hover:shadow-[0_0_40px_rgba(0,242,255,0.4)] transition-all transform hover:-translate-y-1 active:scale-95">BOZORGA KIRISH</button>
+                    <button class="px-12 py-4 border border-white/10 rounded-full hover:bg-white/5 transition-all backdrop-blur-sm">LOYIHA HAQIDA</button>
+                </div>
+            </div>
+        </section>
+
+        <section id="stats" class="py-24 border-y border-white/5 bg-white/[0.01]">
+            <div class="max-w-7xl mx-auto px-6 grid grid-cols-2 md:grid-cols-4 gap-12">
+                <div class="text-center reveal opacity-0 translate-y-10">
+                    <div class="text-5xl font-black mb-2 stat-counter text-primary" data-target="99" data-suffix=".9%">0</div>
+                    <div class="text-[10px] tracking-[3px] opacity-40 uppercase font-bold">Ishonchlilik</div>
+                </div>
+                <div class="text-center reveal opacity-0 translate-y-10">
+                    <div class="text-5xl font-black mb-2 stat-counter" data-target="4.8" data-suffix="B">0</div>
+                    <div class="text-[10px] tracking-[3px] opacity-40 uppercase font-bold">Aylanma</div>
+                </div>
+                <div class="text-center reveal opacity-0 translate-y-10">
+                    <div class="text-5xl font-black mb-2 stat-counter" data-target="150" data-suffix="K">0</div>
+                    <div class="text-[10px] tracking-[3px] opacity-40 uppercase font-bold">Foydalanuvchi</div>
+                </div>
+                <div class="text-center reveal opacity-0 translate-y-10">
+                    <div class="text-5xl font-black mb-2 stat-counter" data-target="0" data-suffix=".001s">0</div>
+                    <div class="text-[10px] tracking-[3px] opacity-40 uppercase font-bold">Tezlik</div>
+                </div>
+            </div>
+        </section>
+
+        <section id="market" class="py-32 px-6">
+            <div class="max-w-7xl mx-auto">
+                <div class="flex flex-col md:flex-row justify-between items-end mb-20 gap-8">
+                    <div>
+                        <h2 class="text-4xl md:text-6xl font-black tracking-tighter reveal opacity-0 translate-y-10">Eksklyuziv Mahsulotlar</h2>
+                        <p class="text-white/40 mt-4 reveal opacity-0 translate-y-10 font-medium">Neyron tizimimiz tomonidan tavsiya etilgan eng sara texnologiyalar.</p>
+                    </div>
+                    <div class="flex items-center gap-4 reveal opacity-0 translate-y-10">
+                        <select id="filter-category" class="bg-white/5 border border-white/10 rounded-xl px-6 py-3 outline-none focus:border-primary transition-all text-sm backdrop-blur-md">
+                            <option value="all">Barcha turkumlar</option>
+                            <option value="neural">Neyron aloqa</option>
+                            <option value="quantum">Kvant chiplari</option>
+                            <option value="cyber">Kiber-aksessuarlar</option>
+                        </select>
+                    </div>
+                </div>
+
+                <div id="product-grid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-10">
+                    </div>
+            </div>
+        </section>
+    </main>
+
+    <aside id="cart-drawer" class="fixed top-0 right-0 h-full w-full md:w-[480px] bg-dark/95 backdrop-blur-3xl z-[100] border-l border-white/10 translate-x-full transition-transform duration-700 ease-[cubic-bezier(0.23,1,0.32,1)]">
+        <div class="p-10 h-full flex flex-col">
+            <div class="flex justify-between items-center mb-10">
+                <h3 class="text-3xl font-black tracking-tighter">SAVATCHA</h3>
+                <button id="close-cart" class="text-sm opacity-50 hover:opacity-100 transition-opacity uppercase tracking-widest">Yopish ✕</button>
+            </div>
+            <div id="cart-items" class="flex-grow overflow-y-auto space-y-8 pr-2 custom-scrollbar">
+                </div>
+            <div class="pt-10 border-t border-white/10">
+                <div class="flex justify-between items-end mb-6">
+                    <span class="opacity-40 text-sm uppercase tracking-widest">Umumiy balans</span>
+                    <span id="cart-total" class="font-black text-3xl text-primary">$0.00</span>
+                </div>
+                <button id="checkout-btn" class="w-full py-5 bg-white text-black font-black rounded-2xl hover:bg-primary transition-all shadow-xl active:scale-95">TO'LOVGA O'TISH</button>
+            </div>
+        </div>
+    </aside>
+
+    <div id="toast" class="fixed bottom-10 left-1/2 -translate-x-1/2 z-[200] px-8 py-4 bg-primary text-black font-black rounded-full translate-y-24 opacity-0 transition-all duration-500 shadow-2xl pointer-events-none uppercase text-xs tracking-widest">
+        Savatga qo'shildi
+    </div>
+
+    <script src="./mine.js"></script>
+</body>
+</html>
